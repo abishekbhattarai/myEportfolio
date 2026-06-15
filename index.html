@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abishek Bhattarai's ePortfolio — HTML, CSS, JavaScript, Bootstrap, and Full Stack web development."/>
+  <meta name="author" content="Abishek Bhattarai">
+  <title>Abishek Bhattarai | ePortfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#f8fafc;color:#334155;min-height:100vh;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.02em}
+    .sidebar{width:270px;min-height:100vh;background:linear-gradient(180deg,#0f172a,#0c1222);position:fixed;left:0;top:0;z-index:1000;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06);box-shadow:4px 0 24px rgba(0,0,0,.08);transition:transform .3s ease}
+    .sidebar-brand{padding:32px 24px 24px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .sidebar-brand h2{color:#fff;font-size:1.1rem;line-height:1.4;margin-bottom:6px}
+    .sidebar-brand span{color:#38bdf8;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+    .nav-label{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#475569;padding:0 16px 12px}
+    .sidebar-nav{flex:1;padding:8px 14px 24px;list-style:none}
+    .sidebar-nav li{margin-bottom:2px}
+    .sidebar-nav a{display:flex;align-items:center;gap:12px;padding:11px 16px;color:#94a3b8;text-decoration:none;border-radius:8px;font-size:.9rem;font-weight:500;transition:all .2s;border-left:3px solid transparent;margin-left:0}
+    .sidebar-nav a i{width:18px;text-align:center;font-size:.95rem;opacity:.85}
+    .sidebar-nav a:hover{background:rgba(255,255,255,.04);color:#e2e8f0}
+    .sidebar-nav a.active{background:rgba(56,189,248,.1);color:#38bdf8;border-left-color:#38bdf8}
+    .sidebar-footer{padding:20px 24px 28px;border-top:1px solid rgba(255,255,255,.06)}
+    .sidebar-footer .auth-btns{display:flex;flex-direction:column;gap:8px}
+    .btn-login,.btn-register{display:block;text-align:center;padding:10px 16px;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;transition:all .2s}
+    .btn-login{background:transparent;color:#94a3b8;border:1px solid rgba(255,255,255,.12)}
+    .btn-login:hover{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+    .btn-register{background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#fff;box-shadow:0 2px 12px rgba(14,165,233,.25)}
+    .btn-register:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(14,165,233,.35)}
+    .sidebar-social{display:flex;gap:16px;justify-content:center;margin-top:18px}
+    .sidebar-social a{color:#475569;font-size:.95rem;transition:color .2s}
+    .sidebar-social a:hover{color:#38bdf8}
+    .main-content{margin-left:270px;flex:1;width:calc(100% - 270px)}
+    .menu-toggle{display:none;position:fixed;top:16px;left:16px;z-index:1100;background:#0f172a;color:#38bdf8;border:1px solid rgba(56,189,248,.25);width:44px;height:44px;border-radius:8px;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+    .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(2px);z-index:999}
+    .page-hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#0f172a 100%);padding:64px 56px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.05)}
+    .page-hero::before{content:'';position:absolute;top:-40%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(56,189,248,.08) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+    .page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.3),transparent)}
+    .hero-inner{display:flex;align-items:center;justify-content:space-between;gap:56px;position:relative;z-index:1;max-width:1100px;margin:0 auto}
+    .hero-text{flex:1;min-width:0}
+    .page-hero h1{color:#fff;font-size:2.5rem;margin-bottom:20px;line-height:1.2;font-weight:700}
+    .page-hero p{color:#94a3b8;font-size:1.05rem;line-height:1.75;margin-bottom:0}
+    .hero-photo{flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative}
+    .hero-photo::before{content:'';position:absolute;inset:-8px;border-radius:20px;background:linear-gradient(135deg,rgba(56,189,248,.4),rgba(6,182,212,.2));z-index:0}
+    .hero-photo img{position:relative;z-index:1;width:260px;height:300px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .btn-primary-lg{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#fff;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;margin-top:28px;transition:all .2s;box-shadow:0 4px 16px rgba(14,165,233,.3)}
+    .btn-primary-lg:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(14,165,233,.4)}
+    .content-wrap{padding:48px 56px 64px;max-width:1100px;margin:0 auto}
+    .section-header{margin-bottom:36px}
+    .section-title{font-size:1.65rem;color:#0f172a;margin-bottom:8px;font-weight:700}
+    .section-subtitle{font-size:.95rem;color:#64748b}
+    .tech-grid{display:grid;grid-template-columns:1fr;gap:20px}
+    .tech-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:28px 32px;transition:all .25s ease;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+    .tech-card:hover{box-shadow:0 8px 30px rgba(15,23,42,.08);border-color:#cbd5e1;transform:translateY(-2px)}
+    .tech-card-header{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f1f5f9}
+    .tech-card .icon{width:44px;height:44px;background:linear-gradient(135deg,rgba(14,165,233,.12),rgba(6,182,212,.08));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0ea5e9;font-size:1.2rem;flex-shrink:0}
+    .tech-card h3{font-size:1.1rem;color:#0f172a;margin:0}
+    .tech-card p{color:#64748b;font-size:.95rem;line-height:1.8;margin-bottom:20px;text-align:justify}
+    .btn-outline{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border:1px solid #0ea5e9;color:#0284c7;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .2s;background:transparent}
+    .btn-outline:hover{background:#0ea5e9;color:#fff;box-shadow:0 4px 12px rgba(14,165,233,.25)}
+    .page-footer{background:#0f172a;color:#64748b;padding:24px 56px;text-align:center;font-size:.85rem;border-top:1px solid rgba(255,255,255,.05)}
+    .page-footer a{color:#38bdf8;text-decoration:none;font-weight:500}
+    .page-footer a:hover{text-decoration:underline}
+    .scroll-top{position:fixed;right:28px;bottom:28px;width:44px;height:44px;background:#0f172a;border:1px solid rgba(56,189,248,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;visibility:hidden;transition:all .3s;text-decoration:none;color:#38bdf8;font-size:1rem;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+    .scroll-top.visible{opacity:1;visibility:visible}
+    .scroll-top:hover{background:#1e293b;color:#fff}
+    @media(max-width:768px){
+      .menu-toggle{display:flex;align-items:center;justify-content:center}
+      .sidebar{transform:translateX(-100%)}
+      .sidebar.open{transform:translateX(0)}
+      .sidebar-overlay.open{display:block}
+      .main-content{margin-left:0;width:100%}
+      .page-hero{padding:72px 24px 48px}
+      .hero-inner{flex-direction:column;align-items:center;text-align:center;gap:32px}
+      .hero-photo img{width:200px;height:240px}
+      .page-hero h1{font-size:1.85rem}
+      .content-wrap{padding:32px 20px 48px}
+      .page-footer{padding:24px 20px}
+    }
+  </style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h2>Abishek Bhattarai</h2>
+    <span>Web Developer</span>
+  </div>
+  <ul class="sidebar-nav">
+    <li class="nav-label">Navigation</li>
+    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="fullstack.html"><i class="fas fa-layer-group"></i> Full Stack</a></li>
+    <li><a href="html.html"><i class="fab fa-html5"></i> HTML</a></li>
+    <li><a href="css.html"><i class="fab fa-css3-alt"></i> CSS</a></li>
+    <li><a href="bootstrap.html"><i class="fab fa-bootstrap"></i> Bootstrap</a></li>
+    <li><a href="javascript.html"><i class="fab fa-js-square"></i> Javascript</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <div class="auth-btns">
+      <a href="login.html" class="btn-login">Log in</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </div>
+    <div class="sidebar-social">
+      <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.github.com/"><i class="fab fa-github"></i></a>
+      <a href="https://wa.me/9779845274301"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</aside>
+
+<main class="main-content">
+  <section class="page-hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Welcome to My ePortfolio</h1>
+        <p>
+         
+          I am Abhishek Bhattarai, a hardworking developer who is engaged in learning new tech to upskill myself.
+          This ePortfolio showcases my learnings related to HTLML, CSS, Bootstrap, and JavaScript.
+          You can find my learnings with some code samples and output. My goal is not to show only what I have built, but also what I understand
+          about how each technology works and why it matters in real world projects.
+        </p>
+        <a href="fullstack.html" class="btn-primary-lg">Explore My Work <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-photo">
+        <img src="myphoto.jpg" alt="Abishek Bhattarai">
+      </div>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <div class="section-header">
+      <h2 class="section-title">Technologies I Learned</h2>
+      <p class="section-subtitle">Core web development skills explored through hands-on projects</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="icon"><i class="fab fa-html5"></i></div>
+          <h3>HTML</h3>
+        </div>
+        <p>
+          HyperText Markup Language (HTML) is the standard markup language used to create and structure web pages. It offers the fundamental structure of a web site saying what its headings include, what paragraphs of text look like, what images to display, what links the user can click, what tables are used and so on. HTML is not a programming language, but rather a syntax that tags and attributes will be utilized to organize and present information on a webpage. 
+        </p>
+        <a href="html.html" class="btn-outline">Learn More <i class="fas fa-chevron-right" style="font-size:.7rem"></i></a>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="icon"><i class="fab fa-css3-alt"></i></div>
+          <h3>CSS</h3>
+        </div>
+        <p>
+          Cascading Style Sheets (CSS) is a stylesheet language that is used to control the appearance and media rendering of web pages. HTML creates the structure and content of a webpage while CSS determines color, font, spacing, layout, and animations on a webpage. With CSS, you can gain a separation of content and design, creating websites that are easier to maintain, and visual appealing.
+        </p>
+        <a href="css.html" class="btn-outline">Learn More <i class="fas fa-chevron-right" style="font-size:.7rem"></i></a>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="icon"><i class="fab fa-bootstrap"></i></div>
+          <h3>Bootstrap</h3>
+        </div>
+        <p>
+          Bootstrap is an open source front-end framework, popular used to build responsive and mobile friendly websites. It offers a library of HTML, CSS and JavaScript widgets to enable coders to build contemporary UIs rapidly and effectively. Developers can write less code for creation of web pages that will be focused on both similar look and feel because of the classes and components of Bootstrap.
+        </p>
+        <a href="bootstrap.html" class="btn-outline">Learn More <i class="fas fa-chevron-right" style="font-size:.7rem"></i></a>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-header">
+          <div class="icon"><i class="fab fa-js-square"></i></div>
+          <h3>JavaScript</h3>
+        </div>
+        <p>
+          JavaScript is a high-level interpreted programming language that can be used in any web browser to add interactivity and dynamic behavior to web pages. JavaScript can be used to make web pages interactive; respond to user actions, manipulate content, validate forms, communicate with servers and create interactive user experiences. It is among the base technologies utilized for Website improvement and can be sent by any cutting edge web browsers.
+        </p>
+        <a href="javascript.html" class="btn-outline">Learn More <i class="fas fa-chevron-right" style="font-size:.7rem"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>&copy; 2026 <a href="#">Abishek Bhattarai</a>. All rights reserved.</p>
+  </footer>
+</main>
+
+<a href="#" class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+  function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  }
+  window.addEventListener('scroll',function(){
+    document.getElementById('scrollTop').classList.toggle('visible',window.scrollY>150);
+  });
+</script>
+</body>
+</html>
